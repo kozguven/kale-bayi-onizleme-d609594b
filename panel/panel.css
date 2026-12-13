@@ -1,0 +1,94 @@
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:8px;background:var(--k);color:#fff;font-weight:600;text-align:center}
+.btn:hover{background:var(--kd)}
+.btn.ik2{background:#fff;color:var(--ant);border:1px solid var(--line)}
+.btn.ik2:hover{background:#eef1f4}
+.form{display:grid;gap:12px}
+.form label{display:block;font-weight:600;font-size:14px}
+.form input,.form select,.form textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:#fff;margin-top:5px;font-weight:400}
+.form textarea{min-height:90px}
+.onizleme{border:1px solid var(--g2);border-radius:18px;padding:16px;background:#fff;max-width:320px}
+.bildirim{position:fixed;right:20px;bottom:20px;background:var(--ant);color:#fff;border-radius:10px;padding:12px 16px;opacity:0;pointer-events:none;transition:.2s;max-width:360px}
+.bildirim.goster{opacity:1}
+body{background:var(--g1)}
+.kabuk{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:100vh}
+.menu{display:flex;flex-direction:column;gap:22px;background:white;position:sticky;top:0;height:100dvh;overflow:auto;border-right:1px solid var(--g2);padding:28px 14px}
+.logo{--marka-boy:27px;padding:0 12px;text-decoration:none;display:flex;align-items:flex-start;flex-direction:column;gap:12px;font-size:20px;font-weight:700}
+#menu{display:grid;gap:6px}
+#menu button{padding:10px 14px;display:flex;gap:12px;align-items:center;border-radius:8px;min-height:48px}
+#menu em{font-size:14px;font-style:normal;margin-left:auto;background:var(--k);color:white;padding:1px 7px;border-radius:12px}
+#menu button:hover,.grafik:hover,.kpi button:hover{background:var(--g1)}
+#menu .on,#menu .on:hover{background:var(--kz);color:var(--kd);font-weight:650}
+.don{margin-top:auto;padding:12px;color:var(--g3)}
+main{min-width:0;width:100%;max-width:1460px;padding:20px clamp(18px,2.6vw,44px) 44px;margin:auto auto 0;margin-top:0}
+main:focus{outline:none}
+.not-alt,small,.not,.kul{color:var(--g3);font-size:14px;display:block}
+.not-alt{margin-bottom:24px}
+.not,.kart>small{margin-top:14px}
+h1{font-size:clamp(26px,2.7vw,38px);flex:1}
+h2{font-size:clamp(20px,1.8vw,25px);margin-bottom:15px}
+.bas,.arac,.satir{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:20px}
+.satir{justify-content:space-between;margin:0 0 10px}.satir h2{margin:0}
+select,input{border:1px solid var(--line);border-radius:8px;max-width:100%;background:white;padding:8px 12px}
+select{cursor:pointer}.arac input{width:min(100%,390px)}
+.kart,.kpi,main>.tablo{background:white;border:1px solid var(--g2);border-radius:12px;min-width:0;margin-bottom:20px}
+.kart{padding:20px 24px}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);row-gap:18px;padding:20px 0}
+.kpi button{display:grid;align-content:space-between;padding:0 24px}
+.kpi button+button{border-left:1px solid var(--g2)}
+.kpi b{font-size:clamp(30px,3vw,42px);line-height:1.25;letter-spacing:-.04em}
+.kpi span{font-weight:500;margin-bottom:6px}
+.grafik{width:100%;border-radius:6px}
+.cubuk{display:grid;grid-template-columns:minmax(125px,22%) 1fr 55px;align-items:center;gap:14px;margin:8px 0}
+.cubuk i{height:11px;border-radius:4px;background:#e9e7e5;overflow:hidden}
+.cubuk i b{background:var(--k);display:block;height:100%;border-radius:4px}
+.cubuk em{font-weight:600;font-style:normal;text-align:right}
+td .cubuk{grid-template-columns:minmax(65px,1fr) 46px;max-width:220px;gap:8px}
+td .cubuk span{display:none}td .cubuk i{height:9px}
+.tablo{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--g2)}
+th{font-weight:600;font-size:14px;color:var(--g3)}
+.kart th:first-child,.kart td:first-child{padding-left:0}
+.kart td:last-child{padding-right:0}
+td:last-child:has(button){text-align:right}
+tr:last-child td{border:0}
+tr:hover td{background:#fcfbfa}
+td img{display:block;width:55px;height:55px;object-fit:contain;border-radius:6px}
+.btn.ik2{color:var(--kd);border-color:var(--k)}
+.btn.ik2:hover{background:var(--kz)}
+.btn:disabled{background:var(--g2);color:var(--g3)}
+.ad{display:inline-flex;align-items:center;gap:5px;min-height:44px;font-weight:650}
+.ad svg{width:16px}.ad:hover,.satir .ad,a.ad{color:var(--kd);text-decoration:underline}
+.rozet{display:inline-block;background:var(--g1);padding:4px 9px;border-radius:6px;font-size:14px;font-weight:600}
+.rozet.ok{background:var(--okz);color:var(--ok)}.rozet.uy{background:var(--uyz);color:var(--uy)}.rozet.k,.hata{color:var(--kd);background:var(--kz)}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.onizleme{overflow-wrap:anywhere;background:var(--g1);max-width:none}
+.bos{padding:32px 10px;text-align:center;color:var(--g3)}
+.bos strong{font-size:18px;color:var(--ant)}
+dialog button{margin:4px}
+@media(max-width:1100px){
+.kabuk{grid-template-columns:205px minmax(0,1fr)}.kpi button{padding:0 15px}
+.menu{padding-inline:9px}#menu button{padding-inline:10px;gap:8px}
+.kart{padding:16px}.iki{grid-template-columns:1fr}.bas h1{flex-basis:100%}
+}
+@media(max-width:920px){
+.kabuk{display:block}.menu{position:static;padding:14px;height:auto;gap:12px;border:0;border-bottom:1px solid var(--g2)}
+.logo{flex-direction:row;align-items:center;--marka-boy:22px}.don{display:none}
+#menu{display:flex;flex-wrap:wrap;gap:4px}#menu button{font-size:14px;min-height:44px}#menu svg{width:18px}
+}
+@media(max-width:730px){
+main{padding:14px}.not-alt{font-size:13px;margin-bottom:14px}
+.kpi{grid-template-columns:1fr 1fr;padding:8px 0}.kpi button{padding:10px 14px}.kpi button:nth-child(3){border:0}
+.kpi span{font-size:14px}.bas,.arac{gap:8px}.bas select{flex:1}
+table,tbody,tr{display:block}tr:has(th){display:none}
+tr{padding:12px 0;border-bottom:1px solid var(--g2)}tr:last-child{border:0}
+main>.tablo tr{padding:14px}
+td{border:0;padding:4px 0;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;overflow-wrap:anywhere}
+td:not([data-baslik=""]):before{content:attr(data-baslik);font-size:14px;color:var(--g3)}
+td:empty{display:none}td small{width:100%}td .btn{width:100%}td .cubuk{flex:1}
+.satir{gap:2px}.grafik .cubuk,.cubuk{grid-template-columns:100px 1fr 44px;font-size:14px;gap:6px}
+#menu button{padding:6px 8px}
+}
+dialog .form label{display:block;margin:12px 0}
+dialog .form input,dialog .form select{display:block;width:100%}
+.kpi{flex-wrap:wrap}

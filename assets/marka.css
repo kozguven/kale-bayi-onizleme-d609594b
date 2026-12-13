@@ -1,0 +1,22 @@
+:root{
+  --k:#bb0b20;--kd:#960619;--kz:#fbecee;--ant:#201f1e;--g1:#f7f6f5;--g2:#dedbd7;--g3:#585653;
+  --tas:#efe8df;--ok:#136044;--okz:#e5f4ec;--uy:#784408;--uyz:#fff3d9;--line:#aaa6a2;--r:9px
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:16px/1.45 system-ui,sans-serif;color:var(--ant);font-variant-numeric:tabular-nums}
+.marka{display:inline-flex;align-items:center;font-family:Arial,sans-serif;font-weight:900;letter-spacing:-.035em;color:#fff;background:var(--k);line-height:1;padding:.17em .36em .14em;border-radius:1px;font-size:var(--marka-boy,23px)}
+.marka img{display:block;height:1.1em}
+.marka.duz{background:none;color:var(--k);padding:0}
+button,input,select,textarea{font:inherit;color:inherit;min-height:44px}
+button{min-width:44px;cursor:pointer;border:0;background:none;padding:0;text-align:left}
+button:disabled{cursor:default}
+a{color:inherit;text-underline-offset:4px}
+svg{width:23px;height:23px;flex:none;vertical-align:middle}
+:focus-visible{outline:3px solid #165f93;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.25;letter-spacing:-.022em}
+[hidden]{display:none!important}
+dialog{width:min(410px,92vw);border:1px solid var(--g2);border-radius:14px;padding:24px;color:inherit;overflow-wrap:anywhere}
+dialog::backdrop{background:rgb(26 23 21 / 42%)}
+dialog p{margin:14px 0 22px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

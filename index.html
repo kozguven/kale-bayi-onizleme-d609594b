@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kale Bayi, prototip</title>
+<link rel="stylesheet" href="assets/marka.css">
+<style>
+body{background:#fff}
+main{width:min(1180px,92%);margin:auto;padding-bottom:24px}
+header,.sec,a,header button{display:flex;align-items:center}
+header{height:clamp(82px,7.6vw,102px);gap:18px;--marka-boy:clamp(26px,2.6vw,36px)}
+header strong{border-left:1px solid var(--line);padding-left:18px;font-weight:600;font-size:clamp(18px,2vw,26px)}
+header button{margin-left:auto;gap:10px}
+header button:hover,a:hover{color:var(--k)}
+.sec{background:var(--tas);border-radius:14px;overflow:hidden;position:relative;min-height:430px}
+.sec>div:first-child{width:45%;padding:4% 3.5%}
+.urunler{position:absolute;right:0;top:0;width:55%;height:100%;box-sizing:border-box;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;padding:14px!important}
+.urunler img{width:100%;height:100%;min-height:0;object-fit:contain;background:#fff;border-radius:10px}
+h1{font-size:clamp(46px,5vw,68px);letter-spacing:-.03em;line-height:1.1;font-weight:780}
+.sec p{font-size:clamp(18px,1.85vw,25px);line-height:1.38;letter-spacing:-.018em;margin:14px 0 7%}
+a{color:inherit;text-decoration:none;font-weight:650;gap:18px}
+.sec a,dialog button{padding:12px 5%;border:1px solid #bab7b5;border-radius:8px;background:white;min-height:58px;font-size:clamp(18px,1.7vw,23px)}
+.sec a:first-of-type,dialog button{background:var(--k);color:white;border-color:var(--k);margin-bottom:14px}
+.sec a:first-of-type:hover,dialog button:hover{background:var(--kd)}
+a svg{width:1.42em;height:1.42em;stroke-width:1.65}
+a svg:last-child{margin-left:auto}
+h2{font-size:clamp(24px,2.55vw,34px);margin:28px 0 10px}
+nav{display:grid;grid-template-columns:1fr 1fr;column-gap:4%}
+nav a{padding:16px 10px;border-bottom:1px solid var(--g2);font-size:clamp(16px,1.5vw,20px)}
+nav a svg:last-child{width:1em;color:var(--g3)}
+footer{font-size:14px;color:var(--g3);padding-top:22px}
+dialog button{font-size:16px;min-height:44px}
+@media(max-width:760px){
+  header{gap:10px;height:72px}header strong{padding-left:10px}
+  header button{justify-content:center}header button span{display:none}
+  .sec{flex-direction:column-reverse}.sec>div:first-child{width:100%;padding:22px}
+  .urunler{position:static;width:100%!important;height:clamp(220px,70vw,340px);padding:12px!important}
+  h1{font-size:39px}.sec p{margin:8px 0 18px;font-size:17px}
+  .sec a{min-height:52px;gap:12px;font-size:17px}.sec a:first-of-type{margin-bottom:10px}
+  nav{grid-template-columns:1fr}nav a{padding:15px 2px;gap:12px}h2{margin:20px 0 4px}
+}
+</style>
+</head>
+<body><main>
+<header><span data-marka></span><strong>Bayi Uygulaması</strong>
+<button aria-label="Prototip hakkında" onclick="document.querySelector('dialog').showModal()"><i data-ikon="bilgi"></i><span>Prototip hakkında</span></button></header>
+<section class="sec"><div>
+<h1>Kale Bayi</h1>
+<p>Mağaza teşhirlerinizi, duyuruları ve siparişleri tek yerden yönetin.</p>
+<a href="mobil/index.html"><i data-ikon="tel"></i>Bayi uygulaması<i data-ikon="ok"></i></a>
+<a href="panel/index.html"><i data-ikon="teshir"></i>Yönetim paneli<i data-ikon="ok"></i></a>
+</div><div class="urunler"><img src="assets/urun/seramik-2.jpg" alt="Kale porselen plaka"><img src="assets/urun/vitrifiye-3.jpg" alt="Kale lavabo"><img src="assets/urun/batarya-2.jpg" alt="Kale banyo bataryası"><img src="assets/urun/kalekim-2.jpg" alt="Kalekim yapıştırma harcı"></div></section>
+<h2>Hızlı erişim</h2>
+<nav aria-label="Hızlı erişim">
+<a href="mobil/index.html#tur:teshir"><i data-ikon="kat"></i>Teşhiri güncelle<i data-ikon="ileri"></i></a>
+<a href="mobil/index.html#tur:kalkacak"><i data-ikon="dikkat"></i>Üretimden kalkacak ürünler<i data-ikon="ileri"></i></a>
+<a href="mobil/index.html#tur:firsat"><i data-ikon="kutu"></i>Stoğu azalan ürünler<i data-ikon="ileri"></i></a>
+<a href="mobil/index.html#tur:duyuru"><i data-ikon="mesaj"></i>Duyuru ve görüş<i data-ikon="ileri"></i></a>
+<a href="mobil/index.html#plan:m1"><i data-ikon="magaza"></i>Mağaza planı<i data-ikon="ileri"></i></a>
+<a href="mobil/index.html#ekip"><i data-ikon="grup"></i>Satış ekibi<i data-ikon="ileri"></i></a>
+<a href="mobil/index.html#ziyaretler"><i data-ikon="zaman"></i>Ziyaret takvimi<i data-ikon="ileri"></i></a>
+<a href="panel/index.html#kutlama"><i data-ikon="mesaj"></i>Özel gün mesajları<i data-ikon="ileri"></i></a>
+<a href="panel/index.html#bayiler"><i data-ikon="grup"></i>Bayi takibi<i data-ikon="ileri"></i></a>
+<a href="panel/index.html#siparisler"><i data-ikon="siparis"></i>Sipariş onayı<i data-ikon="ileri"></i></a>
+</nav>
+<footer>Webizmo'nun Kale'ye sunduğu prototip, örnek veri. Bu çalışma Kale Grubu tarafından sipariş edilmiş ya da onaylanmış değildir.</footer>
+<dialog aria-labelledby="bilgi"><h2 id="bilgi">Prototip hakkında</h2>
+<p>Ürün adları ve görselleri Kale’nin herkese açık sitesinden örnek amacıyla alınmıştır; hakları Kale’dedir. Bu çalışma Kale Grubu tarafından sipariş edilmiş ya da onaylanmış değildir. Bayiler, ürün durumları, fiyatlar, miktarlar ve tarihler örnektir.</p>
+<p>Bayi uygulamasından sipariş oluşturup panelde onaylayabilirsiniz. İki ekranın kayıtları paylaşması için aynı tarayıcıda yerel depolama erişimi gerekir.</p>
+<p>Gerçek sipariş, ödeme veya ileti gönderimi yapılmaz.</p>
+<form method="dialog"><button>Kapat</button></form></dialog>
+</main><script src="assets/marka.js"></script></body></html>

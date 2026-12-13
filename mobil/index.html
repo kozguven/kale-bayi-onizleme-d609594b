@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#20252c">
+<title>Kale Bayi, prototip</title>
+<link rel="stylesheet" href="../assets/marka.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="sahne">
+  <aside class="yan">
+    <div class="yan-bas"><span data-marka></span><a href="../index.html">Prototip girişi</a></div>
+    <h1>Kale Bayi</h1>
+    <p>Bayinin telefonundaki uygulama. Bir akış seçin ya da ekranda kendiniz gezin.</p>
+    <nav class="turlar" aria-label="Hazır akışlar">
+      <button data-tur="ana"><b>Ana ekran</b><span>Teşhir durumu, uyarılar, yeni duyuru</span></button>
+      <button data-tur="teshir"><b>Teşhiri güncelle</b><span>Alan seçin, karekodla ekleyin veya kaldırın</span></button>
+      <button data-tur="kalkacak"><b>Üretimden kalkacak ürün</b><span>Etkilenen alanları inceleyin ve güncelleyin</span></button>
+      <button data-tur="duyuru"><b>Duyuru ve görüş</b><span>Kale sorar, bayi telefonundan cevaplar</span></button>
+      <button data-tur="firsat"><b>Stoğu azalan ürünler</b><span>Fırsat fiyatı, sepet, sipariş takibi</span></button>
+      <button data-tur="plan"><b>Mağaza planı</b><span>Plan üzerinden teşhir alanına geçin</span></button>
+      <button data-tur="ekip"><b>Satış ekibi</b><span>Davet ve çalışanın kendi onayı</span></button>
+      <button data-tur="ziyaretler"><b>Ziyaret takvimi</b><span>Bölge müdürü planlar, bayi teyit eder</span></button>
+      <button data-tur="profil"><b>Bildirim tercihleri</b><span>KVKK ve ticari ileti izinleri</span></button>
+    </nav>
+    <div class="rol" role="group" aria-label="Ekrandaki kullanıcı">
+      <span>Ekrandaki kullanıcı</span>
+      <button data-rol="sahip">Bayi yöneticisi</button>
+      <button data-rol="personel">Mağaza personeli</button>
+    </div>
+    <p class="kucuk">Webizmo'nun Kale'ye sunduğu prototip, örnek veri. Bayi, fiyat, miktar, tarih ve kişi bilgileri örnektir. Ürün durumu, fiyat ve stok bilgileri gerçek değildir. Gerçek bir sisteme bağlı değildir. Bu çalışma Kale Grubu tarafından sipariş edilmiş ya da onaylanmış değildir.</p>
+  </aside>
+  <main class="telefon" aria-label="Kale Bayi uygulaması">
+    <div class="serit">Webizmo'nun Kale'ye sunduğu prototip, örnek veri</div>
+    <div class="ekran" id="ekran" tabindex="-1"></div>
+    <nav class="sekme" id="sekme" aria-label="Uygulama bölümleri"></nav>
+    <div class="bildirim" id="bildirim" role="status" aria-live="polite"></div>
+  </main>
+</div>
+<script src="../assets/marka.js"></script>
+<script src="veri.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
