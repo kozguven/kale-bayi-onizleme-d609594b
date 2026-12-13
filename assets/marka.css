@@ -1,12 +1,11 @@
 :root{
-  --k:#bb0b20;--kd:#960619;--kz:#fbecee;--ant:#201f1e;--g1:#f7f6f5;--g2:#dedbd7;--g3:#585653;
+  --k:#c23f1d;--kd:#a23315;--kz:#fdeee9;--ant:#1a1825;--g1:#f7f6f5;--g2:#dedbd7;--g3:#585653;
   --tas:#efe8df;--ok:#136044;--okz:#e5f4ec;--uy:#784408;--uyz:#fff3d9;--line:#aaa6a2;--r:9px
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font:16px/1.45 system-ui,sans-serif;color:var(--ant);font-variant-numeric:tabular-nums}
-.marka{display:inline-flex;align-items:center;font-family:Arial,sans-serif;font-weight:900;letter-spacing:-.035em;color:#fff;background:var(--k);line-height:1;padding:.17em .36em .14em;border-radius:1px;font-size:var(--marka-boy,23px)}
-.marka img{display:block;height:1.1em}
-.marka.duz{background:none;color:var(--k);padding:0}
+.marka{display:inline-flex;align-items:center;line-height:0;flex:none}
+.marka img{display:block;width:auto;height:calc(var(--marka-boy,23px)*1.2)}
 button,input,select,textarea{font:inherit;color:inherit;min-height:44px}
 button{min-width:44px;cursor:pointer;border:0;background:none;padding:0;text-align:left}
 button:disabled{cursor:default}

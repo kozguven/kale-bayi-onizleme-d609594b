@@ -1,7 +1,6 @@
-/* Marka tek yerden değişir: MARKA_RESIM doldurulursa yazı yerine logo görünür. */
-window.MARKA_YAZI = 'KALE';
-window.MARKA_RESIM = '';
-window.markaHtml = (extra = '') => `<span class="marka ${extra}">${window.MARKA_RESIM ? `<img src="${window.MARKA_RESIM}" alt="Kale">` : window.MARKA_YAZI}</span>`;
+/* Kale logosu tek yerden gelir; kaynak: kale/marka/. Koyu zeminde 'beyaz' sınıfı verilir. */
+const MARKA_KOK = new URL('.', document.currentScript.src).href;
+window.markaHtml = (extra = '') => `<span class="marka ${extra}"><img src="${MARKA_KOK}${extra === 'beyaz' ? 'kale-logo-beyaz.svg' : 'kale-logo.svg'}" alt="Kale"></span>`;
 document.addEventListener('DOMContentLoaded', () => document.querySelectorAll('[data-marka]').forEach(e => { e.outerHTML = window.markaHtml(e.dataset.marka); }));
 const IK = {
   geri: '<path d="M15 5l-7 7 7 7"/>', ana: '<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/>', teshir: '<path d="M4 5h16v11H4zM8 20h8M12 16v4"/>',
