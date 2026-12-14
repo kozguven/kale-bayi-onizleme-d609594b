@@ -111,6 +111,33 @@ window.KB = {
   D.ZDURUM = { bekliyor: ['uy','Teyit bekliyor'], teyit: ['ok','Bayi teyit etti'], ertele: ['k','Başka gün istendi'] };
   D.yayinGunu = () => oku('yayin','pazartesi') === 'ayin1' ? '1 Ocak Cuma, 09.00' : '14 Aralık Pazartesi, 09.00';
   D.sablon = () => oku('sablon','Doğum gününüz kutlu olsun. Emeğiniz için teşekkür ederiz. Kale');
+  /* Projeler: bayinin sahada takip ettiği toplu işler. Proje, müşteri, fiyat ve yüzdeler örnektir. */
+  D.PDURUM = { teklif: ['uy','Kale iskontosu bekleniyor'], takip: ['ok','Takipte'], kazanildi: ['ok','Kazanıldı'], kaybedildi: ['k','Kaybedildi'] };
+  D.TDURUM = { bekliyor: ['uy','Bölge müdüründe'], onay: ['ok','Onaylandı'], red: ['k','Onaylanmadı'] };
+  D.TTURLER = ['Ek iskonto', 'Numune', 'Teknik destek / şantiye ziyareti', 'Vade', 'Diğer'];
+  D.projelerOrnek = [
+    { id: 'p1', bayi: 'Örnek Yapı Bayi', ad: 'Örnek Konut Projesi, 120 daire', musteri: 'Örnek İnşaat (müteahhit)', yer: 'Adana, Sarıçam', urunler: 'Seramik, vitrifiye, batarya', metraj: '6.400 m² seramik, 240 vitrifiye takımı', durum: 'takip', iskonto: 12, talepler: [
+      { no: 1, tur: 'Proje iskontosu', tarih: '2 Aralık', not: 'Proje listesi ve metraj gönderildi.', durum: 'onay', verilen: 12, cevap: 'Proje için %12 iskonto tanımlandı. Geçerlilik 31 Ocak 2027.' },
+      { no: 2, tur: 'Ek iskonto', tarih: 'Bugün 09:12', rakip: 'Örnek Rakip Firma', rakipFiyat: 540, istenen: 4, not: 'Müteahhidin yanındayım, rakip teklifini masada gösterdi. Karar bu hafta verilecek.', durum: 'bekliyor' } ] },
+    { id: 'p2', bayi: 'Örnek Yapı Bayi', ad: 'Örnek Otel, 80 oda', musteri: 'Örnek Mimarlık (mimar)', yer: 'Mersin, Erdemli', urunler: 'Büyük ebat seramik, asma klozet', metraj: '3.100 m² seramik, 80 asma klozet', durum: 'takip', iskonto: 10, talepler: [
+      { no: 1, tur: 'Proje iskontosu', tarih: '18 Kasım', not: 'Otel banyoları için teklif istendi.', durum: 'onay', verilen: 10, cevap: '%10 iskonto onaylandı.' },
+      { no: 2, tur: 'Numune', tarih: '5 Aralık', not: 'Mimar 3 yüzeyden numune istiyor.', durum: 'onay', cevap: 'Numuneler 9 Aralık’ta bayiye gönderildi.' } ] },
+    { id: 'p3', bayi: 'Örnek Yapı Bayi', ad: 'Örnek Hastane Ek Binası', musteri: 'Örnek Yapı Ltd. (müteahhit)', yer: 'Adana, Yüreğir', urunler: 'Seramik, Kalekim', metraj: '4.800 m² seramik', durum: 'teklif', iskonto: null, talepler: [
+      { no: 1, tur: 'Proje iskontosu', tarih: 'Dün', not: 'Metraj listesi eklendi. İhale 20 Aralık’ta.', durum: 'bekliyor' } ] },
+    { id: 'p4', bayi: 'Örnek Yapı Bayi', ad: 'Örnek Site, 3 blok', musteri: 'Örnek Konut A.Ş. (müteahhit)', yer: 'Adana, Çukurova', urunler: 'Seramik, vitrifiye', metraj: '2.900 m² seramik, 96 vitrifiye takımı', durum: 'kazanildi', iskonto: 14, kapanis: '28 Ekim', talepler: [
+      { no: 1, tur: 'Proje iskontosu', tarih: '2 Ekim', not: '', durum: 'onay', verilen: 12, cevap: '%12 onaylandı.' },
+      { no: 2, tur: 'Ek iskonto', tarih: '20 Ekim', rakip: 'Örnek Rakip Firma', rakipFiyat: 480, istenen: 3, not: 'Rakip daha düşük verdi.', durum: 'onay', verilen: 2, cevap: '%2 ek iskonto verildi, %3 verilemiyor.' } ] },
+    { id: 'p5', bayi: 'Örnek Yapı Bayi', ad: 'Örnek İş Merkezi', musteri: 'Örnek Yatırım (yatırımcı)', yer: 'Adana, Seyhan', urunler: 'Seramik', metraj: '1.700 m² seramik', durum: 'kaybedildi', iskonto: 9, kapanis: '15 Kasım', neden: 'Rakip fiyatı yaklaşık %8 daha düşüktü.', talepler: [
+      { no: 1, tur: 'Proje iskontosu', tarih: '1 Kasım', not: '', durum: 'onay', verilen: 9, cevap: '%9 onaylandı.' },
+      { no: 2, tur: 'Ek iskonto', tarih: '12 Kasım', rakip: 'Örnek Rakip Firma', rakipFiyat: 455, istenen: 6, not: '', durum: 'red', cevap: 'Bu metrajda ek iskonto verilemiyor.' } ] },
+    { id: 'p6', bayi: 'Örnek Seramik Dünyası', ad: 'Örnek Okul Kampüsü', musteri: 'Örnek İnşaat Taahhüt (müteahhit)', yer: 'Mersin, Mezitli', urunler: 'Seramik, vitrifiye', metraj: '5.200 m² seramik', durum: 'takip', iskonto: 11, talepler: [
+      { no: 1, tur: 'Proje iskontosu', tarih: '25 Kasım', not: '', durum: 'onay', verilen: 11, cevap: '%11 onaylandı.' },
+      { no: 2, tur: 'Vade', tarih: 'Bugün 09:40', not: 'Müteahhit 90 gün vade istiyor.', durum: 'bekliyor' } ] },
+    { id: 'p7', bayi: 'Örnek Mimari Market', ad: 'Örnek Rezidans', musteri: 'Örnek Proje (müteahhit)', yer: 'İstanbul, Kartal', urunler: 'Seramik, batarya', metraj: '7.800 m² seramik', durum: 'takip', iskonto: 13, talepler: [
+      { no: 1, tur: 'Proje iskontosu', tarih: '30 Kasım', not: '', durum: 'onay', verilen: 13, cevap: '%13 onaylandı.' } ] }
+  ];
+  D.projeler = () => oku('proje', D.projelerOrnek);
+  D.simdi = () => 'Bugün ' + new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
   Object.assign(D,{oku,yaz,urun,alanlar,siparisler,oran,metin,ara,asamalar,hata,yenile,kontrol,sor});
   yenile();
 })();

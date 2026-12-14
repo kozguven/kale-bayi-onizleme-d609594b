@@ -22,6 +22,7 @@ Object.assign(IK,{
   magaza:'<path d="M3 11v10h18V11M3 4h18l1 6a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0zM9 21v-6h6v6"/>',
   bag:'<path d="m9 15 6-6M8 10l-4 4a4.25 4.25 0 0 0 6 6l4-4M10 8l4-4a4.25 4.25 0 0 1 6 6l-4 4"/>',
   yeni:'<path d="m12 2 3 6.6 7.2 1-5.3 5 1.3 7-6.2-3.5-6.2 3.5 1.3-7-5.3-5L9 8.6z"/>',
+  proje:'<path d="M3 21h18M5 21V7l7-4v18M12 9l7 3v9M8 10h.01M8 14h.01M8 18h.01M15.5 15h.01M15.5 18h.01"/>',
   zaman:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/>'
 });
 document.querySelectorAll('[data-ikon]').forEach(el=>el.outerHTML=ik(el.dataset.ikon));

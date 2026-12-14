@@ -38,6 +38,21 @@ const konum = ({m,a}) => `<p class="kucukyazi">${m.ad}</p><h3 class="konum">${a.
 function geriAlDugme(id) {
   return S.geriAl?.id===id ? `<div class="kayit" role="status"><b>${S.geriAl.mesaj}</b>${eylem('geriAl','Geri al','link')}</div>` : '';
 }
+const benimProjeler = () => D.projeler().filter(p=>p.bayi===D.bayi.ad);
+const acikTalep = p => p.talepler.filter(t=>t.durum==='bekliyor').length;
+const prozet = p => `<span class="rozet ${D.PDURUM[p.durum][0]}">${D.PDURUM[p.durum][1]}</span>`;
+const yuzdeYaz = n => n==null ? 'Bekleniyor' : '%'+n;
+const talepKart = t => `<section class="ziyaret"><b>${metin(t.tur)}</b>${alt(metin(t.tarih))}
+  ${t.rakip||t.rakipFiyat?`<p>Rakip: ${metin(t.rakip||'belirtilmedi')}${t.rakipFiyat?' · '+para(t.rakipFiyat)+' / m²':''}</p>`:''}
+  ${t.istenen?`<p>İstenen ek iskonto: <b>%${t.istenen}</b></p>`:''}${t.not?`<p>${metin(t.not)}</p>`:''}
+  <span class="rozet ${D.TDURUM[t.durum][0]}">${D.TDURUM[t.durum][1]}</span>
+  ${t.cevap?`<p class="not ${t.durum==='onay'?'ok':'uy'}"><b>Bölge müdürü:</b> ${metin(t.cevap)}</p>`:''}</section>`;
+function projeKaydet(id, f) {
+  const l=D.projeler(), p=l.find(x=>x.id===id);
+  if(!p) return false;
+  f(p);
+  return yaz('proje',l);
+}
 const E = {
   giris: () => `<div class="giris"><span data-m></span><h1>Kale Bayi</h1><p>Örnek hesabı seçip uygulamayı inceleyin. Gerçek giriş yapılmaz.</p>${rolSec()}${dugme('ana','Uygulamaya gir')}<p class="kucukyazi">Tali bayinin fiyat ve sipariş yetkisi Kale ile belirlenir. Muhasebe kullanıcısı yalnız sipariş ve aktarım dosyasını görür. Bu iki görünüm prototipte yoktur.</p></div>`,
   ana: () => {
@@ -51,6 +66,8 @@ const E = {
     ${n ? `<button class="uyari" data-git="kalkacaklar">${ik('uyari')}<div><b>${n} ürün üretimden kalkacak</b>${alt('Etkilenen alanları gör')}</div>${ik('ileri')}</button>` : `<p class="not ok">${t.length?'Teşhirde üretimden kalkacak ürün yok.':'Henüz teşhir ürünü yok.'}</p>`}
     <section class="blok"><h3>Ürün haberleri</h3>
     ${[['azalan','Stoğu azalanlar','kutu'],['yeni','Yeni ürünler','yeni'],['gelecek','Yakında','zaman']].map(([d,a,i])=>satir('urunler:'+d,a,'',ik(i),D.urunler.filter(x=>x.durum===d).length)).join('')}</section>
+    ${sahip()?(()=>{const l=benimProjeler(), t=l.filter(p=>['teklif','takip'].includes(p.durum)), b=l.reduce((n,p)=>n+acikTalep(p),0);
+      return `<section class="blok"><h3>Projeler</h3>${satir('projeler','Takip edilen projeler',alt(t.length+' proje takipte')+(b?`<span class="rozet uy">${b} talep bölge müdüründe</span>`:''),ik('proje'),t.length)}${satir('projeler:sonuc','Sonuçlanan projeler',alt('Alınan iskontolarla'),ik('ok'),l.length-t.length)}</section>`;})():''}
     <section class="blok"><h3>Mağazam</h3>${satir('plan:m1','Mağaza planı','',ik('magaza'))}${sahip()?satir('ekip','Satış ekibi','',ik('grup'),D.ekip().length):''}${satir('ziyaretler','Ziyaret takvimi',alt(D.ziyaretler().filter(z=>z.bayi===D.bayi.ad&&z.durum==='bekliyor').length?'Teyit bekleyen ziyaret var':''),ik('zaman'))}</section>
     <section class="blok"><h3>${ik('duyuru')} Kale’den duyurular</h3>${duyurular().slice(0,2).map(duyuruSatir).join('')}</section></div>`;
   },
@@ -206,6 +223,58 @@ const E = {
     ${s.durum>0?eylem('aktar','Muhasebeye aktarım dosyası al (Logo)','link'):''}
     <a class="link" href="../panel/index.html#siparisler">Prototipte panelden incele</a>`);
   },
+  projeler: f => {
+    if(!sahip()) return E.ana();
+    S.pf = f==='sonuc' ? 'sonuc' : 'takip';
+    const l = benimProjeler().filter(p => S.pf==='takip' ? ['teklif','takip'].includes(p.durum) : !['teklif','takip'].includes(p.durum));
+    return sayfa('Projeler', `<div class="rol">${[['takip','Takip edilenler'],['sonuc','Sonuçlananlar']].map(([k,a])=>`<button data-git="projeler:${k}" class="${S.pf===k?'on':''}" aria-pressed="${S.pf===k}">${a}</button>`).join('')}</div>
+      ${l.map(p=>satir('proje:'+p.id, metin(p.ad), alt(metin(p.musteri))+alt('Alınan iskonto '+yuzdeYaz(p.iskonto)+(p.kapanis?' · '+p.kapanis:''))+prozet(p)+(acikTalep(p)?' <span class="rozet uy">Talep bölge müdüründe</span>':''), ik('proje'))).join('') || bos('Bu listede proje yok')}
+      ${S.pf==='takip'?dugme('yeniproje',ik('proje')+'Yeni proje ekle'):''}
+      <p class="not">Toplu işler burada tutulur: Kale’den alınan proje iskontosu, sahadan gönderilen ek talepler ve bölge müdürünün cevapları. Proje ve iskonto bilgisini yalnız bayi yöneticisi ve Kale görür.</p>`, false);
+  },
+  proje: id => {
+    const p = benimProjeler().find(x=>x.id===id);
+    if(!p || !sahip()) return E.projeler();
+    const acik = ['teklif','takip'].includes(p.durum);
+    const ek = p.talepler.filter(t=>t.tur==='Ek iskonto' && t.durum==='onay').reduce((n,t)=>n+(t.verilen||0),0);
+    return sayfa('Proje', `${prozet(p)}<h3 class="konum">${metin(p.ad)}</h3>
+      ${tablo([['Müşteri',metin(p.musteri)],['Yer',metin(p.yer)],['Ürünler',metin(p.urunler)],['Metraj',metin(p.metraj)],['Kale iskontosu',yuzdeYaz(p.iskonto)+(ek?` <span class="alt">%${p.iskonto-ek} proje + %${ek} ek</span>`:'')],...(p.kapanis?[['Sonuç tarihi',p.kapanis]]:[])])}
+      ${p.durum==='kaybedildi'&&p.neden?`<p class="not uy"><b>Kaybedilme nedeni:</b> ${metin(p.neden)}</p>`:''}
+      ${p.durum==='teklif'?'<p class="not uy">Proje Kale’ye gönderildi. Bölge müdürü proje iskontosunu yazınca burada görünür.</p>':''}
+      ${acik?dugme('talep:'+p.id,ik('mesaj')+'Sahadan talep gönder'):''}
+      <h3>Talepler ve cevaplar</h3>${p.talepler.slice().reverse().map(talepKart).join('') || bos('Henüz talep yok')}
+      ${p.durum==='takip'?dugme('kapat:'+p.id,'Projeyi sonuçlandır',true):''}`);
+  },
+  talep: id => {
+    const p = benimProjeler().find(x=>x.id===id);
+    if(!p || !sahip() || !['teklif','takip'].includes(p.durum)) return E.projeler();
+    return sayfa('Sahadan talep', `<p class="kucukyazi">${metin(p.ad)} · alınan iskonto ${yuzdeYaz(p.iskonto)}</p>
+      <label class="alan"><span>Talep türü</span><select id="ttur">${D.TTURLER.map(t=>`<option>${t}</option>`).join('')}</select></label>
+      <label class="alan"><span>Rakip firma (isteğe bağlı)</span><input id="trakip" autocomplete="off" placeholder="Sahada teklif veren firma"></label>
+      <label class="alan"><span>Rakibin fiyatı, ₺ / m² (isteğe bağlı)</span><input id="tfiyat" inputmode="numeric" autocomplete="off" placeholder="Örn. 540"></label>
+      <label class="alan"><span>İstediğiniz ek iskonto, % (ek iskonto talebinde)</span><input id="tyuzde" inputmode="numeric" autocomplete="off" placeholder="Örn. 4"></label>
+      <label class="alan"><span>Not</span><textarea id="tnot" placeholder="Örn. müteahhidin yanındayım, karar bugün verilecek"></textarea></label>
+      ${eylem('foto','Rakip teklifinin fotoğrafını ekle','btn ik2')}
+      <p class="hata" role="alert" id="hata"></p>${eylem('talepgonder:'+p.id,'Bölge müdürüne gönder')}
+      <p class="not">Talep anında bölge müdürünün telefonuna ve Kale paneline düşer; cevap bu projede ve bildirimle gelir. Rakip bilgisini yalnız Kale görür.</p>`);
+  },
+  yeniproje: () => !sahip() ? E.ana() : sayfa('Yeni proje', `<p>Toplu işi Kale’ye gönderin; bölge müdürü proje iskontosunu buradan yazar.</p>
+    <label class="alan"><span>Proje adı</span><input id="pad" autocomplete="off" placeholder="Örn. Örnek Konut Projesi, 60 daire"></label>
+    <label class="alan"><span>Müşteri (müteahhit, mimar, yatırımcı)</span><input id="pmusteri" autocomplete="off" placeholder="Örn. Örnek İnşaat (müteahhit)"></label>
+    <label class="alan"><span>Yer</span><input id="pyer" autocomplete="off" placeholder="İl, ilçe"></label>
+    <label class="alan"><span>Ürünler ve metraj</span><input id="pmetraj" autocomplete="off" placeholder="Örn. 2.000 m² seramik, 60 vitrifiye takımı"></label>
+    <label class="alan"><span>Not</span><textarea id="pnot" placeholder="İhale tarihi, rakipler, müşterinin beklentisi"></textarea></label>
+    ${eylem('foto','Metraj listesini ekle','btn ik2')}
+    <p class="hata" role="alert" id="hata"></p>${eylem('projegonder','Kale’ye gönder, iskonto iste')}`),
+  kapat: id => {
+    const p = benimProjeler().find(x=>x.id===id);
+    if(!p || !sahip() || p.durum!=='takip') return E.projeler();
+    return sayfa('Projeyi sonuçlandır', `<p class="kucukyazi">${metin(p.ad)}</p>
+      <label class="alan"><span>Sonuç</span><select id="ksonuc"><option value="kazanildi">Kazanıldı</option><option value="kaybedildi">Kaybedildi</option></select></label>
+      <label class="alan"><span>Kaybedildiyse nedeni (fiyat, vade, ürün, marka tercihi)</span><input id="kneden" autocomplete="off" placeholder="Örn. rakip fiyatı %5 düşüktü"></label>
+      <p class="hata" role="alert" id="hata"></p>${eylem('kapat:'+p.id,'Kaydet')}
+      <p class="not">Kaybedilen işlerin nedeni Kale’nin bölge ve fiyat kararlarına veri olur.</p>`);
+  },
   duyurular: () => sayfa('Duyurular',duyurular().map(duyuruSatir).join('')+dugme('profil','Bildirim tercihleri',true),false),
 
   duyuru: id => { const d = duyurular().find(x => x.id === id); if(!d) return E.duyurular();
@@ -263,10 +332,10 @@ function miktarKontrol() {
   return !hata;
 }
 const SEKMELER = [['ana','Ana sayfa','ana'],['teshir','Teşhir','magaza'],['urunler','Ürünler','kutu'],['duyurular','Duyurular','duyuru'],['siparis','Sipariş','siparis']];
-const KOK = {magaza:'teshir',alan:'teshir',karekod:'teshir',eslesme:'teshir',duyuru:'duyurular',urun:'urunler',kalkacaklar:'urunler',adet:'urunler',sepet:'siparis',takip:'siparis',profil:'ana',aydinlatma:'ana',plan:'teshir',ekip:'ana',davet:'ana',ziyaretler:'ana'};
+const KOK = {magaza:'teshir',alan:'teshir',karekod:'teshir',eslesme:'teshir',duyuru:'duyurular',urun:'urunler',kalkacaklar:'urunler',adet:'urunler',sepet:'siparis',takip:'siparis',profil:'ana',aydinlatma:'ana',plan:'teshir',ekip:'ana',davet:'ana',ziyaretler:'ana',projeler:'ana',proje:'ana',talep:'ana',yeniproje:'ana',kapat:'ana'};
 function ciz(yukari=true) {
   D.yenile();
-  if(!sahip() && ['siparis','sepet','adet','takip'].includes(S.cur[0])) S.cur=['ana'];
+  if(!sahip() && ['siparis','sepet','adet','takip','projeler','proje','talep','yeniproje','kapat'].includes(S.cur[0])) S.cur=['ana'];
   const [ad,...p]=S.cur, y=ekr.scrollTop;
   ekr.innerHTML=E[ad](...p);
   $$('[data-m]',ekr).forEach(x=>x.outerHTML=window.markaHtml());
@@ -277,6 +346,7 @@ function ciz(yukari=true) {
     `<button class="${id===k?'on':''}" data-git="${id}" ${id===k?'aria-current="page"':''}>${ik(i)}<span>${a}</span>${id==='siparis'&&sepetAdet()?`<em>${sepetAdet()}</em>`:''}</button>`).join('');
   $$('[data-rol]').forEach(b=>{b.classList.toggle('on',b.dataset.rol===S.rol);b.setAttribute('aria-pressed',b.dataset.rol===S.rol);});
   const aktif = ['profil','aydinlatma'].includes(ad)?'profil':
+    ['projeler','proje','talep','yeniproje','kapat'].includes(ad)?'projeler':
     ['plan','ekip','davet','ziyaretler'].includes(ad)?(ad==='davet'?'ekip':ad):
     ad==='kalkacaklar'||(ad==='urun'&&urun(p[0])?.durum==='kalkacak')||p[0]==='kalkacak'?'kalkacak':
     {ana:'ana',teshir:'teshir',duyurular:'duyuru',siparis:'firsat',urunler:'firsat'}[k];
@@ -348,6 +418,33 @@ function act(h) {
     ciz(false); return toast(c==='teyit'?'Ziyaret teyit edildi.':'Bölge müdürüne iletildi.');
   }
   if(a==='foto') return toast('Prototipte kamera açılmaz.');
+  if(a==='talepgonder') {
+    const tur=$('#ttur').value, rakip=$('#trakip').value.trim(), f=$('#tfiyat').value.trim(), y=$('#tyuzde').value.trim(), not=$('#tnot').value.trim();
+    if(f && !/^\d{1,6}$/.test(f)) { $('#hata').textContent='Rakip fiyatını tam sayı olarak yazın.'; return; }
+    if(tur==='Ek iskonto' && !/^([1-9]|[12]\d|30)$/.test(y)) { $('#hata').textContent='İstediğiniz ek iskontoyu 1 ile 30 arasında yazın.'; return; }
+    if(tur!=='Ek iskonto' && !not) { $('#hata').textContent='Talebinizi kısaca not alanına yazın.'; return; }
+    const ok=projeKaydet(b,p=>p.talepler.push({no:Math.max(0,...p.talepler.map(t=>t.no))+1,tur,tarih:D.simdi(),rakip,rakipFiyat:f?+f:null,istenen:tur==='Ek iskonto'?+y:null,not,durum:'bekliyor'}));
+    if(!ok) return toast(D.hata);
+    S.yigin=[['ana'],['projeler']]; S.cur=['proje',b]; ciz();
+    return toast('Talep bölge müdürüne gönderildi.');
+  }
+  if(a==='projegonder') {
+    const ad=$('#pad').value.trim(), musteri=$('#pmusteri').value.trim(), yer=$('#pyer').value.trim(), metraj=$('#pmetraj').value.trim(), not=$('#pnot').value.trim();
+    if(!ad||!musteri||!yer) { $('#hata').textContent='Proje adı, müşteri ve yeri yazın.'; return; }
+    const l=D.projeler(), id='p'+(Math.max(0,...l.map(p=>+p.id.slice(1)||0))+1);
+    l.unshift({id,bayi:D.bayi.ad,ad,musteri,yer,urunler:'Belirtilecek',metraj:metraj||'Belirtilecek',durum:'teklif',iskonto:null,talepler:[{no:1,tur:'Proje iskontosu',tarih:D.simdi(),not,durum:'bekliyor'}]});
+    if(!yaz('proje',l)) return toast(D.hata);
+    S.yigin=[['ana'],['projeler']]; S.cur=['proje',id]; ciz();
+    return toast('Proje Kale’ye gönderildi.');
+  }
+  if(a==='kapat') {
+    const sonuc=$('#ksonuc').value, neden=$('#kneden').value.trim();
+    if(sonuc==='kaybedildi' && !neden) { $('#hata').textContent='Kaybedilme nedenini yazın.'; return; }
+    const ok=projeKaydet(b,p=>{p.durum=sonuc;p.kapanis=new Date().toLocaleDateString('tr-TR',{day:'numeric',month:'long'});if(neden)p.neden=neden;});
+    if(!ok) return toast(D.hata);
+    S.yigin=[['ana'],['projeler','sonuc']]; S.cur=['proje',b]; ciz();
+    return toast('Proje sonuçlandı.');
+  }
   if(a==='adet') {
     S.miktar=String(Math.max(1,(Number(S.miktar)||0)+Number(b)));
     $('#miktar').value=S.miktar; return miktarKontrol();
@@ -398,7 +495,8 @@ document.addEventListener('click',ev=>{
 });
 function tur(ad){
   S.yigin=[['ana']];
-  S.cur={ana:['ana'],teshir:['magaza','m1'],kalkacak:['urun','v2','a1','v2'],duyuru:['duyuru','d1'],firsat:['urunler','azalan'],profil:['profil'],plan:['plan','m1'],ekip:['ekip'],ziyaretler:['ziyaretler']}[ad]||['ana'];
+  S.cur={ana:['ana'],teshir:['magaza','m1'],kalkacak:['urun','v2','a1','v2'],duyuru:['duyuru','d1'],firsat:['urunler','azalan'],profil:['profil'],plan:['plan','m1'],ekip:['ekip'],ziyaretler:['ziyaretler'],projeler:['proje','p1']}[ad]||['ana'];
+  if(ad==='projeler') { S.rol='sahip'; S.yigin=[['ana'],['projeler']]; }
   if(ad==='teshir') S.yigin=[['teshir']];
   if(ad==='kalkacak') S.yigin=[['kalkacaklar']];
   ciz();
@@ -407,7 +505,7 @@ function hash() {
   const [a,...p]=location.hash.slice(1).split(':');
   S.yigin=[['ana']];
   S.miktar=null;S.arama='';
-  if(a==='tur' && ['ana','teshir','kalkacak','duyuru','firsat','profil','plan','ekip','ziyaretler'].includes(p[0])) return tur(p[0]);
+  if(a==='tur' && ['ana','teshir','kalkacak','duyuru','firsat','profil','plan','ekip','ziyaretler','projeler'].includes(p[0])) return tur(p[0]);
   if(a==='ornek-siparis' && sahip()) {
     const l=siparisler(),durum=ASAMA[+p[0]]?+p[0]:0;
     let s=l.find(x=>x.ornek);

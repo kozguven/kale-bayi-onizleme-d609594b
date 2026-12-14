@@ -57,6 +57,8 @@ function sonuc(){
   const l=liste().filter(b=>ara(b.ad+b.sehir).includes(ara(S.arama)) && (S.filtre==='tum'|| (S.filtre==='takip'?takip(b):!oku('hatirlat',{})[b.i])));
   return bayiTablo(l.sort((a,b)=>a.oran-b.oran || tarih(a.onay).localeCompare(tarih(b.onay))));
 }
+const projeler = () => D.projeler().filter(p=>liste().some(b=>b.ad===p.bayi));
+const talepBekleyen = () => projeler().reduce((n,p)=>n+p.talepler.filter(t=>t.durum==='bekliyor').length,0);
 const E={
   ozet:()=>{
     const l=liste(), takipler=l.filter(takip).sort((a,b)=>a.oran-b.oran);
@@ -140,20 +142,36 @@ const E={
       ${S.sipFiltre!=='tum'?'<button class="ad" data-git="siparisler">Tüm siparişleri gör</button>':''}
       ${S.rol!=='bolge' && (!S.bolge||S.bolge==='Akdeniz')?'<a class="ad" href="../mobil/index.html#tur:firsat">Bayi uygulamasında sipariş oluştur</a>':''}</section>`;
   },
+  projeler: () => {
+    const l=projeler(), bek=l.flatMap(p=>p.talepler.filter(t=>t.durum==='bekliyor').map(t=>({p,t})));
+    const iskontolu=t=>t.tur==='Ek iskonto'||t.tur==='Proje iskontosu';
+    return bas('Projeler ve talepler',bolgeSec())+`<section class="kart"><h2>Cevap bekleyen talepler (${bek.length})</h2>
+      ${bek.length?bek.map(({p,t})=>`<div class="talep"><div><span class="rozet uy">${metin(t.tur)}</span> <small>${metin(t.tarih)}</small>
+        <h3>${metin(p.ad)}</h3><p>${metin(p.bayi)} · ${metin(p.musteri)} · ${metin(p.metraj)}</p>
+        <p>Mevcut iskonto: <b>${p.iskonto==null?'yok':'%'+p.iskonto}</b>${t.istenen?` · İstenen ek: <b>%${t.istenen}</b>`:''}${t.rakip||t.rakipFiyat?` · Rakip: ${metin(t.rakip||'belirtilmedi')}${t.rakipFiyat?' '+para(t.rakipFiyat)+' / m²':''}`:''}</p>
+        ${t.not?`<p class="alinti">${metin(t.not)}</p>`:''}</div>
+        <div class="form">${iskontolu(t)?`<label>${t.tur==='Proje iskontosu'?'Proje iskontosu':'Verilecek ek iskonto'}, %<input id="ver-${p.id}-${t.no}" inputmode="numeric" value="${t.istenen||''}"></label>`:''}
+        <label>Bayiye not<input id="cev-${p.id}-${t.no}" placeholder="Örn. geçerlilik 31 Ocak"></label>
+        <div><button class="btn" data-act="tcevap:${p.id}:${t.no}:onay">Onayla</button> <button class="btn ik2" data-act="tcevap:${p.id}:${t.no}:red">Onaylanmadı</button></div></div></div>`).join(''):bos('Bekleyen talep yok','Bayi sahadan talep gönderdiğinde burada görünür ve bölge müdürüne bildirim gider.')}</section>
+      <section class="kart"><h2>Tüm projeler</h2>${l.length?tablo(['Proje','Bayi','Müşteri','Durum','İskonto','Talep'],l.map(p=>[`<strong>${metin(p.ad)}</strong><small>${metin(p.yer)}</small>`,metin(p.bayi),metin(p.musteri),
+        `<span class="rozet ${D.PDURUM[p.durum][0]}">${D.PDURUM[p.durum][1]}</span>${p.neden?`<small>${metin(p.neden)}</small>`:''}`,p.iskonto==null?'—':'%'+p.iskonto,p.talepler.length])):bos('Proje yok','Bayiler projelerini uygulamadan ekler.')}
+      <small>Kazanılan ve kaybedilen projeler, verilen iskontolar ve rakip fiyatları bölge bazında raporlanır. Proje, müşteri ve fiyatlar örnektir.</small></section>
+      <a class="ad" href="../mobil/index.html#tur:projeler">Bayi uygulamasında talep gönder</a>`;
+  },
   ayarlar: () => `${bas('Bağlantılar ve ayarlar')}<div class="tablo"><table><tr><th>Bağlantı</th><th>Durum</th><th>Not</th></tr>
     <tr><td><strong>Kale sipariş ve stok sistemi</strong></td><td><span class="rozet uy">Kale ile netleşecek</span></td><td>Kale bağlantı ve test ortamı verirse sipariş cari hesaba işlenir; yoksa dosya ile aktarılır.</td></tr>
     <tr><td><strong>Bayi muhasebesi (Logo ve diğerleri)</strong></td><td><span class="rozet">Aktarım dosyası</span></td><td>Bayiye özel doğrudan bağlantı sonraki aşamada.</td></tr>
     <tr><td><strong>Vade (DBS)</strong></td><td><span class="rozet">Mevcut tanım</span></td><td>Uygulama ödeme almaz, banka işlemi yapmaz.</td></tr>
     <tr><td><strong>Ticari ileti izinleri (İYS)</strong></td><td><span class="rozet">Kanal bazında</span></td><td>Metinleri Kale hukuk birimi onaylar.</td></tr></table></div>`
 };
-const MENU = [['ozet', 'Özet'], ['bayiler', 'Bayiler ve teşhir'], ['urunler', 'Ürünler'], ['duyurular', 'Duyuru ve görüş'], ['stok', 'Stok ve fırsat'], ['ziyaret', 'Ziyaretler'], ['kutlama', 'Özel günler'], ['siparisler', 'Siparişler'], ['ayarlar', 'Bağlantılar']];
+const MENU = [['ozet', 'Özet'], ['bayiler', 'Bayiler ve teşhir'], ['projeler', 'Projeler ve talepler'], ['urunler', 'Ürünler'], ['duyurular', 'Duyuru ve görüş'], ['stok', 'Stok ve fırsat'], ['ziyaret', 'Ziyaretler'], ['kutlama', 'Özel günler'], ['siparisler', 'Siparişler'], ['ayarlar', 'Bağlantılar']];
 
-const ikonlar={ozet:'ana',bayiler:'magaza',urunler:'kutu',duyurular:'duyuru',stok:'kat',ziyaret:'zaman',kutlama:'mesaj',siparisler:'siparis',ayarlar:'bag'};
+const ikonlar={projeler:'proje',ozet:'ana',bayiler:'magaza',urunler:'kutu',duyurular:'duyuru',stok:'kat',ziyaret:'zaman',kutlama:'mesaj',siparisler:'siparis',ayarlar:'bag'};
 function ciz(odak=false) {
   D.yenile();
   BAYILER[0][5]=D.oran(D.alanlar.flatMap(({a})=>a.urunler.map(urun)));
   BAYILER[0][6]=D.magazalar.map(m=>m.onay).sort((a,b)=>tarih(b).localeCompare(tarih(a)))[0];
-  const nav=MENU.filter(([k])=>S.rol!=='bolge'||['ozet','bayiler','siparisler','ziyaret'].includes(k));
+  const nav=MENU.filter(([k])=>S.rol!=='bolge'||['ozet','bayiler','projeler','siparisler','ziyaret'].includes(k));
   let [ad,p]=S.sayfa.split(':');
   if(ad==='bayi' && !liste().some(b=>b.i===+p)) ad=S.sayfa='bayiler';
   if(ad!=='bayi' && !nav.some(([k])=>ad===k)) ad=S.sayfa='ozet';
@@ -164,7 +182,7 @@ function ciz(odak=false) {
   });
   $('#menu').innerHTML=nav.map(([k,a])=>{
     const on=k===(ad==='bayi'?'bayiler':ad);
-    return `<button class="${on?'on':''}" data-git="${k}" ${on?'aria-current="page"':''}>${ik(ikonlar[k])}${a}${k==='siparisler'&&bekleyen()?`<em>${bekleyen()}</em>`:''}</button>`;
+    return `<button class="${on?'on':''}" data-git="${k}" ${on?'aria-current="page"':''}>${ik(ikonlar[k])}${a}${k==='siparisler'&&bekleyen()?`<em>${bekleyen()}</em>`:''}${k==='projeler'&&talepBekleyen()?`<em>${talepBekleyen()}</em>`:''}</button>`;
   }).join('');
   if(odak){window.scrollTo(0,0);ana.focus({preventScroll:true});}
 }
@@ -209,6 +227,21 @@ function act(h) {
     const l=D.ziyaretler();
     if(!yaz('ziyaret',[...l,{no:Math.max(0,...l.map(z=>z.no))+1,bayi,tarih:tar,saat,konu,durum:'bekliyor'}])) return toast(D.hata);
     ciz(); return toast('Ziyaret planlandı.');
+  }
+  if(a==='tcevap'){
+    const [pid,no,karar]=[b,+c,h.split(':')[3]];
+    const v=$(`#ver-${pid}-${no}`)?.value.trim(), not=$(`#cev-${pid}-${no}`).value.trim();
+    if(karar==='onay' && v!==undefined && !/^([1-9]|[1-3]\d|40)$/.test(v)) return toast('İskontoyu 1 ile 40 arasında yazın.');
+    const l=D.projeler(), p=l.find(x=>x.id===pid), t=p?.talepler.find(x=>x.no===no && x.durum==='bekliyor');
+    if(!t) return ciz();
+    t.durum=karar;
+    if(karar==='onay'){
+      if(t.tur==='Proje iskontosu'){ p.iskonto=+v; p.durum='takip'; t.verilen=+v; t.cevap=`Proje için %${v} iskonto tanımlandı.`+(not?' '+not:''); }
+      else if(t.tur==='Ek iskonto'){ p.iskonto=(p.iskonto||0)+(+v); t.verilen=+v; t.cevap=`%${v} ek iskonto onaylandı, proje iskontosu %${p.iskonto}.`+(not?' '+not:''); }
+      else t.cevap=not||'Onaylandı.';
+    } else t.cevap=not||'Bu talep onaylanmadı.';
+    if(!yaz('proje',l)) return toast(D.hata);
+    ciz(); return toast('Cevap bayinin telefonuna gönderildi (örnek).');
   }
   if(S.rol==='bolge') return;
   if(a==='sablon'){
